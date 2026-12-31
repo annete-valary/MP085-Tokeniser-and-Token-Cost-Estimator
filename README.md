@@ -3,33 +3,32 @@
 
 ## 1. Project Overview
 
-This project implements a simple Python-based tokeniser and token cost estimator. It compares word-level and sub-word tokenisation using English and Kiswahili sample sentences.
+This project implements a Python-based tokeniser and token cost estimator. It compares word-level and sub-word tokenisation using English and Kiswahili sample sentences.
 
-The project demonstrates how different tokenisation methods divide text into tokens and how the resulting token counts can be used to estimate processing costs.
+The project demonstrates how different tokenisation methods divide text into tokens and how token counts can be used to estimate processing costs.
 
 ## 2. Project Objectives
 
-The main objectives are to:
+The objectives are to:
 
 - Implement a word-level tokeniser.
-- Develop a simple sub-word tokenisation algorithm based on frequent adjacent-pair merging.
-- Compare English and Kiswahili tokenisation results.
-- Calculate the average number of tokens per word.
+- Develop a simple sub-word tokenisation algorithm using frequent adjacent-pair merging.
+- Compare English and Kiswahili tokenisation.
+- Calculate tokens per word.
 - Estimate token processing costs.
-- Visualise the comparison using a bar graph.
-- Practise Python programming, file handling and data visualisation.
+- Visualise the results using a bar graph.
 
 ## 3. Sample Data
 
-The project uses the following sample sentences:
+The project uses two sample sentences stored in `samples.csv`.
 
 **English:**
-"Electrical engineering involve circuit and systems"
+
+Electrical engineering involve circuit and systems
 
 **Kiswahili:**
-"Wanafunzi wa uhandisi wanajifunza jinsi mifumo ya umeme inavyofanya kazi."
 
-The sentences are stored in `samples.csv`.
+Wanafunzi wa uhandisi wanajifunza jinsi mifumo ya umeme inavyofanya kazi.
 
 ## 4. Tokenisation Methods
 
@@ -39,34 +38,64 @@ The word-level tokeniser uses Python's `split()` method to separate a sentence i
 
 ### Sub-Word Tokenisation
 
-The sub-word tokeniser starts by dividing words into individual characters. It then repeatedly identifies and merges the most frequent adjacent token pairs.
+The sub-word tokeniser initially divides words into individual characters. It then repeatedly identifies and merges the most frequent adjacent token pairs.
 
-Alphabetical ordering is used to resolve ties when multiple pairs have the same frequency.
+Alphabetical ordering is used to resolve ties between pairs with equal frequencies.
 
-## 5. Technologies and Libraries
+## 5. Technologies Used
 
 - Python 3
 - CSV module for reading and writing data.
 - Matplotlib for data visualisation.
 
-## 6. Project Files
+## 6. Project Structure
 
-| File | Description |
-|---|---|
-| `main.py` | Main Python implementation. |
-| `samples.csv` | Input sentences in English and Kiswahili. |
-| `results.csv` | Generated tokenisation results and estimated costs. |
-| `tokenisation_comparison.png` | Generated comparison graph. |
-| `requirements.txt` | Required external Python libraries. |
-| `README.md` | Project documentation. |
+- `main.py` – Main Python implementation.
+- `samples.csv` – Input sentences.
+- `results.csv` – Generated tokenisation results and estimated costs.
+- `tokenisation_comparison.png` – Comparison graph.
+- `requirements.txt` – External Python dependencies.
+- `README.md` – Project documentation.
 
-## 7. Installation and Execution
+## 7. Results
 
-### Step 1: Install Python
+The program produced the following results:
 
-Install Python 3 on your computer.
+| Language | Method | Token Count | Tokens per Word |
+|---|---|---:|---:|
+| English | Word | 6 | 1.0 |
+| English | Sub-word | 41 | 6.83 |
+| Kiswahili | Word | 10 | 1.0 |
+| Kiswahili | Sub-word | 56 | 5.6 |
 
-### Step 2: Install Dependencies
+The sub-word method produced more tokens than the word-level method for both sample sentences.
+
+## 8. Cost Estimation
+
+The program estimates processing costs using:
+
+Estimated Cost = (Number of Tokens / 1000) × Price per 1000 Tokens
+
+The current implementation uses a configurable illustrative rate of $0.0001 per 1,000 tokens.
+
+The estimated costs are:
+
+| Language | Method | Estimated Cost |
+|---|---|---:|
+| English | Word | $0.0000006 |
+| English | Sub-word | $0.0000041 |
+| Kiswahili | Word | $0.0000010 |
+| Kiswahili | Sub-word | $0.0000056 |
+
+These estimates depend on the configured rate and are not a quotation of a commercial AI service's current pricing.
+
+## 9. Installation and Execution
+
+### Requirements
+
+Python 3 and the Matplotlib library are required.
+
+### Install Dependencies
 
 Run:
 
@@ -74,7 +103,7 @@ Run:
 pip install -r requirements.txt
 ```
 
-### Step 3: Run the Program
+### Run the Program
 
 Run:
 
@@ -82,37 +111,30 @@ Run:
 python main.py
 ```
 
-The program reads the sample sentences, performs tokenisation, calculates token counts and estimated costs, saves the results to a CSV file and generates a comparison graph.
+The program reads the sample sentences, performs tokenisation, calculates token counts and estimated costs, saves the results in `results.csv`, and generates a comparison graph.
 
-## 8. Output
+## 10. Engineering Relevance
 
-The program produces:
+Tokenisation is an important concept in natural language processing and computing systems. It determines how text is represented before further processing.
 
-- Token counts for both tokenisation methods.
-- Average tokens per word.
-- Estimated processing costs.
-- A CSV file containing the results.
-- A bar graph comparing word and sub-word tokenisation.
+Understanding tokenisation helps explain computational workload, text representation and the relationship between token counts and processing costs.
 
-## 9. Engineering Relevance
+## 11. Limitations
 
-Tokenisation is an important concept in natural language processing and computing systems. It affects how text is represented, processed and measured by language-processing applications.
+The sub-word algorithm is a simplified educational implementation inspired by Byte Pair Encoding (BPE). It does not reproduce the exact behaviour of commercial language-model tokenisers.
 
-Understanding tokenisation can help explain computational workload and the relationship between text representation and processing costs.
+The results are based on the selected sample sentences and the configured number of merging operations.
 
-## 10. Limitations
+## 12. Author Information
 
-The implemented sub-word tokeniser is a simplified educational algorithm inspired by Byte Pair Encoding (BPE). It is not intended to reproduce the exact tokenisation behaviour of commercial language models.
+**Student:** Valary Annete
 
-The estimated costs depend on the configurable price per 1,000 tokens used in the program.
+**Registration Number:** FEE3/7042/2026
 
-## 11. Author
+**Programme:** BSc Electrical and Electronic Engineering
 
-**Student:** Valary Annete  
-**Registration Number:** FEE3/7042/2026  
-**Programme:** BSc Electrical and Electronic Engineering  
 **Institution:** University of Nairobi
 
-**Course:** FEE3131  
-**Project:** MP085 – Tokeniser and Token Cost Estimator
+**Course:** FEE3131
 
+**Project:** MP085 – Tokeniser and Token Cost Estimator
